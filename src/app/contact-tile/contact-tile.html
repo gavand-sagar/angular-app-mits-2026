@@ -1,0 +1,7 @@
+<div class="tile-container" [ngClass]="getClassName()" 
+(mouseenter)="flag = true"
+(mouseleave)="flag = false"
+>
+    <div class="circle">{{getInitials()}}</div>
+    <div class="name">{{name}}</div>
+</div>
