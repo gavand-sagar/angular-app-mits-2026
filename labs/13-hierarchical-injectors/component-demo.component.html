@@ -1,0 +1,17 @@
+<div class="demo-box component-box">
+  <h3>Component-Level Service</h3>
+  <div class="service-info">
+    <h4>Root-Level Service (SharedService)</h4>
+    <p><strong>Instance ID:</strong> {{ sharedService.getInstanceId() }}</p>
+    <p><strong>Data:</strong> {{ sharedService.getData() }}</p>
+    <p class="note">Same instance shared across all components</p>
+  </div>
+  
+  <div class="service-info">
+    <h4>Component-Level Service (ComponentLevelService)</h4>
+    <p><strong>Instance ID:</strong> {{ componentService.getInstanceId() }}</p>
+    <p><strong>Data:</strong> {{ componentService.getData() }}</p>
+    <p class="note">New instance created for each component</p>
+  </div>
+</div>
+

@@ -1,0 +1,37 @@
+<div class="hierarchical-container">
+  <h2>Hierarchical Injectors</h2>
+  <p>Angular's dependency injection system uses a hierarchical injector tree.</p>
+
+  <section class="explanation">
+    <h3>Root-Level Service (providedIn: 'root')</h3>
+    <ul>
+      <li>Service is provided at the application root</li>
+      <li>Single instance (singleton) shared across entire app</li>
+      <li>Created when first injected</li>
+      <li>Lives for the lifetime of the application</li>
+    </ul>
+  </section>
+
+  <section class="explanation">
+    <h3>Component-Level Service</h3>
+    <ul>
+      <li>Service is provided in component's providers array</li>
+      <li>New instance created for each component</li>
+      <li>Instance is destroyed when component is destroyed</li>
+      <li>Isolated to that component and its children</li>
+    </ul>
+  </section>
+
+  <div class="demo-section">
+    <app-root-demo></app-root-demo>
+    <app-root-demo></app-root-demo>
+    <p class="note">Both components above share the same SharedService instance (root-level)</p>
+  </div>
+
+  <div class="demo-section">
+    <app-component-demo></app-component-demo>
+    <app-component-demo></app-component-demo>
+    <p class="note">Each component above has its own ComponentLevelService instance</p>
+  </div>
+</div>
+

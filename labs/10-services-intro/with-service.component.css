@@ -1,0 +1,51 @@
+.comparison-container {
+  padding: 20px;
+  border: 2px solid #28a745;
+  border-radius: 8px;
+  background-color: #f0fff4;
+  margin: 20px 0;
+}
+
+.success {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.benefits {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+.benefits ul {
+  list-style: none;
+  padding: 0;
+}
+
+.benefits li {
+  padding: 8px;
+  margin: 5px 0;
+  background-color: #d4edda;
+  border-left: 3px solid #28a745;
+}
+
+.example {
+  margin-top: 15px;
+}
+
+button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #218838;
+}
+

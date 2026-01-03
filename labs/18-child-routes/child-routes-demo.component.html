@@ -1,0 +1,39 @@
+<div class="demo-container">
+  <h2>Child Routes (Basic Introduction)</h2>
+  <p>This demonstrates nested routing with child routes.</p>
+
+  <section class="demo-section">
+    <h3>Parent Route with Children</h3>
+    <nav>
+      <a routerLink="/parent" routerLinkActive="active">Parent</a>
+    </nav>
+    <router-outlet></router-outlet>
+  </section>
+
+  <section class="code-section">
+    <h3>How It Works</h3>
+    <div class="code-explanation">
+      <h4>Route Configuration</h4>
+      <pre>export const routes: Routes = [
+  {{ '{' }}
+    path: 'parent',
+    loadComponent: () => import('./parent.component')
+      .then(m => m.ParentComponent),
+    children: [
+      {{ '{' }} path: 'child1', ... {{ '}' }},
+      {{ '{' }} path: 'child2', ... {{ '}' }}
+    ]
+  {{ '}' }}
+];</pre>
+
+      <h4>Parent Component Template</h4>
+      <pre>&lt;h2&gt;Parent Component&lt;/h2&gt;
+&lt;nav&gt;
+  &lt;a routerLink="child1"&gt;Child 1&lt;/a&gt;
+  &lt;a routerLink="child2"&gt;Child 2&lt;/a&gt;
+&lt;/nav&gt;
+&lt;router-outlet&gt;&lt;/router-outlet&gt;</pre>
+    </div>
+  </section>
+</div>
+

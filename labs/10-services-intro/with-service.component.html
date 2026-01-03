@@ -1,0 +1,23 @@
+<div class="comparison-container">
+  <h3>Component WITH Service</h3>
+  <p class="success">✓ Separation of concerns achieved</p>
+  
+  <div class="benefits">
+    <h4>Benefits:</h4>
+    <ul>
+      <li>Business logic is in the service</li>
+      <li>Component only handles UI concerns</li>
+      <li>Service logic can be reused in other components</li>
+      <li>Business logic can be tested independently</li>
+      <li>Component is focused and maintainable</li>
+    </ul>
+  </div>
+  
+  <div class="example">
+    <button (click)="addItem('New Item')">Add Item</button>
+    <ul>
+      <li *ngFor="let item of getItems()">{{ item }}</li>
+    </ul>
+  </div>
+</div>
+

@@ -1,0 +1,66 @@
+<div class="directive-container">
+  <h2>Custom Directives</h2>
+  <p>Custom directives allow you to create reusable behavior that can be applied to any element.</p>
+
+  <section class="directive-section">
+    <h3>Highlight Directive Example</h3>
+    <p>The <code>appHighlight</code> directive changes the background color when you hover over an element.</p>
+    
+    <div class="example">
+      <h4>Basic Usage</h4>
+      <p appHighlight>Hover over this paragraph to see the highlight effect.</p>
+    </div>
+
+    <div class="example">
+      <h4>With Custom Color</h4>
+      <p [appHighlight]="highlightColor">This paragraph uses a custom highlight color.</p>
+      <p [appHighlight]="'lightgreen'">This paragraph uses an inline color value.</p>
+      <p [appHighlight]="'#ffeb3b'">This paragraph uses a hex color.</p>
+    </div>
+
+    <div class="example">
+      <h4>On List Items</h4>
+      <ul>
+        <li *ngFor="let item of items" [appHighlight]="'lightyellow'">
+          {{ item }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <h4>On Different Elements</h4>
+      <div [appHighlight]="'lightcoral'" class="demo-box">
+        <h5>Hoverable Div</h5>
+        <p>This entire div highlights on hover.</p>
+      </div>
+      
+      <button [appHighlight]="'lightgreen'" class="demo-button">
+        Hoverable Button
+      </button>
+      
+      <span [appHighlight]="'lightblue'" class="demo-span">
+        Hoverable Span
+      </span>
+    </div>
+
+    <div class="example">
+      <h4>With Default Color</h4>
+      <p [appHighlight]="highlightColor" [defaultColor]="defaultColor">
+        This paragraph returns to the default color when mouse leaves.
+      </p>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>How It Works</h3>
+    <div class="code-explanation">
+      <p><strong>@Directive Decorator:</strong> Marks the class as a directive.</p>
+      <p><strong>selector:</strong> Defines how the directive is used (e.g., <code>[appHighlight]</code>).</p>
+      <p><strong>@Input:</strong> Allows passing data to the directive.</p>
+      <p><strong>ElementRef:</strong> Provides access to the host element.</p>
+      <p><strong>Renderer2:</strong> Safe way to manipulate the DOM.</p>
+      <p><strong>@HostListener:</strong> Listens to events on the host element.</p>
+    </div>
+  </section>
+</div>
+

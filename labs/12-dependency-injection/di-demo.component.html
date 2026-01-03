@@ -1,0 +1,67 @@
+<div class="di-container">
+  <h2>Dependency Injection in Angular</h2>
+  <p>This demonstrates how Angular's DI system injects multiple services into components.</p>
+
+  <section class="demo-section">
+    <h3>Multiple Service Injection</h3>
+    
+    <div class="example">
+      <h4>Services Injected:</h4>
+      <ul>
+        <li><strong>LoggerService</strong> - For logging messages</li>
+        <li><strong>ApiService</strong> - For API operations (depends on LoggerService)</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <h4>Actions</h4>
+      <button (click)="loadData()">Load Data</button>
+      <button (click)="saveData()">Save Data</button>
+      <button (click)="clearMessages()">Clear Messages</button>
+    </div>
+
+    <div class="example">
+      <h4>Messages Log</h4>
+      <div class="messages">
+        <p *ngFor="let message of messages" class="message">{{ message }}</p>
+        <p *ngIf="messages.length === 0" class="no-messages">No messages yet. Click actions above.</p>
+      </div>
+    </div>
+
+    <div class="example" *ngIf="data">
+      <h4>Loaded Data</h4>
+      <pre>{{ data | json }}</pre>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>How It Works</h3>
+    <div class="code-explanation">
+      <h4>1. Multiple Services in Constructor</h4>
+      <pre>constructor(
+  private logger: LoggerService,
+  private api: ApiService
+) {
+  // Both services are available
+}</pre>
+
+      <h4>2. Service Depends on Another Service</h4>
+      <pre>@Injectable({ providedIn: 'root' })
+export class ApiService {
+  constructor(private logger: LoggerService) {
+    // ApiService uses LoggerService
+  }
+}</pre>
+
+      <h4>3. Angular Resolves Dependencies Automatically</h4>
+      <p>Angular's DI system automatically:</p>
+      <ul>
+        <li>Creates service instances</li>
+        <li>Resolves dependencies</li>
+        <li>Injects them in the correct order</li>
+        <li>Manages service lifecycle</li>
+      </ul>
+    </div>
+  </section>
+</div>
+

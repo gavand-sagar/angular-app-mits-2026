@@ -1,0 +1,110 @@
+.binding-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #333;
+  border-bottom: 3px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.binding-section {
+  margin: 30px 0;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-left: 4px solid #007bff;
+  border-radius: 5px;
+}
+
+.binding-section h3 {
+  color: #007bff;
+  margin-top: 0;
+}
+
+.example {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+
+.demo-image {
+  display: block;
+  margin: 10px 0;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.demo-input {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 300px;
+  margin: 5px 0;
+}
+
+.demo-input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.hoverable-div {
+  padding: 15px;
+  background-color: #e3f2fd;
+  border: 2px dashed #2196f3;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin: 10px 0;
+}
+
+.hoverable-div:hover {
+  background-color: #bbdefb;
+}
+
+.message-display {
+  padding: 10px;
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #856404;
+}
+
+.note {
+  font-style: italic;
+  color: #6c757d;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+strong {
+  color: #007bff;
+}
+

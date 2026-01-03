@@ -1,0 +1,53 @@
+<div class="service-container">
+  <h2>Creating & Injecting Services</h2>
+  <p>This demonstrates how to create a service with @Injectable and inject it into a component.</p>
+
+  <section class="demo-section">
+    <h3>User Service Demo</h3>
+    
+    <div class="example">
+      <h4>User List</h4>
+      <button (click)="addNewUser()">Add New User</button>
+      <ul class="user-list">
+        <li *ngFor="let user of users" 
+            (click)="selectUser(user)"
+            [class.selected]="selectedUser?.id === user.id">
+          <strong>{{ user.name }}</strong> - {{ user.email }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="example" *ngIf="selectedUser">
+      <h4>Selected User</h4>
+      <div class="user-details">
+        <p><strong>ID:</strong> {{ selectedUser.id }}</p>
+        <p><strong>Name:</strong> {{ selectedUser.name }}</p>
+        <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>How It Works</h3>
+    <div class="code-explanation">
+      <h4>1. Create Service with @Injectable</h4>
+      <pre>@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+  // Service logic here
+}</pre>
+
+      <h4>2. Inject Service in Component</h4>
+      <pre>constructor(private userService: UserService) {
+  // Service is now available as this.userService
+}</pre>
+
+      <h4>3. Use Service Methods</h4>
+      <pre>ngOnInit() {
+  this.users = this.userService.getUsers();
+}</pre>
+    </div>
+  </section>
+</div>
+

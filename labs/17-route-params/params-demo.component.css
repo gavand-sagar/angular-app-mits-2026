@@ -1,0 +1,28 @@
+.demo-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+nav {
+  margin: 20px 0;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 0 10px;
+  text-decoration: none;
+  color: #ff9800;
+  border: 2px solid #ff9800;
+  border-radius: 4px;
+}
+
+nav a.active {
+  background-color: #ff9800;
+  color: white;
+}
+

@@ -1,0 +1,173 @@
+<div class="attribute-container">
+  <h2>Attribute Directives</h2>
+  <p>Attribute directives change the appearance or behavior of elements without changing the DOM structure.</p>
+
+  <!-- ngStyle Examples -->
+  <section class="directive-section">
+    <h3>[ngStyle] Directive</h3>
+    <p>The [ngStyle] directive allows you to set inline styles dynamically.</p>
+    
+    <div class="example">
+      <h4>Basic ngStyle with object</h4>
+      <div [ngStyle]="{
+        'color': textColor(),
+        'font-size.px': fontSize(),
+        'background-color': backgroundColor()
+      }">
+        This text has dynamic styles applied via ngStyle object.
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngStyle with method (dynamic styles)</h4>
+      <div [ngStyle]="dynamicStyles">
+        This div uses a computed style object from a getter method.
+        <p>Color: {{ textColor() }}, Size: {{ fontSize() }}px</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngStyle with conditional styles</h4>
+      <div [ngStyle]="{
+        'font-weight': isBold() ? 'bold' : 'normal',
+        'text-decoration': isBold() ? 'underline' : 'none'
+      }">
+        This text changes based on the isBold property.
+      </div>
+      <button (click)="toggleBold()">Toggle Bold</button>
+    </div>
+
+    <div class="example">
+      <h4>ngStyle controls</h4>
+      <div class="controls">
+        <div>
+          <label>Text Color:</label>
+          <button (click)="changeColor('red')">Red</button>
+          <button (click)="changeColor('blue')">Blue</button>
+          <button (click)="changeColor('green')">Green</button>
+          <button (click)="changeColor('purple')">Purple</button>
+        </div>
+        <div>
+          <label>Font Size:</label>
+          <button (click)="decreaseFont()">-</button>
+          <span>{{ fontSize() }}px</span>
+          <button (click)="increaseFont()">+</button>
+        </div>
+      </div>
+      <div [ngStyle]="{
+        'color': textColor(),
+        'font-size.px': fontSize(),
+        'padding': '15px',
+        'border': '2px solid ' + textColor(),
+        'border-radius': '8px',
+        'margin-top': '10px'
+      }">
+        Dynamic styled content
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngStyle with units</h4>
+      <div [ngStyle]="{
+        'width.px': 300,
+        'height.px': 100,
+        'margin.px': 10,
+        'padding.em': 1,
+        'border-width.px': 2
+      }" class="sized-box">
+        Box with pixel and em units
+      </div>
+    </div>
+  </section>
+
+  <!-- ngClass Examples -->
+  <section class="directive-section">
+    <h3>[ngClass] Directive</h3>
+    <p>The [ngClass] directive allows you to add/remove CSS classes dynamically.</p>
+    
+    <div class="example">
+      <h4>Basic ngClass with string</h4>
+      <div [ngClass]="'highlight-box'">
+        This div has a class applied via ngClass string.
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngClass with array</h4>
+      <div [ngClass]="['box', 'rounded', 'shadow']">
+        This div has multiple classes from an array.
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngClass with object (conditional classes)</h4>
+      <div [ngClass]="{
+        'active': isActive(),
+        'disabled': isDisabled(),
+        'highlighted': isHighlighted()
+      }" class="interactive-box">
+        This box changes classes based on state.
+      </div>
+      <div class="controls">
+        <button (click)="toggleActive()">Toggle Active</button>
+        <button (click)="toggleDisabled()">Toggle Disabled</button>
+        <button (click)="toggleHighlighted()">Toggle Highlighted</button>
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngClass with method (dynamic classes)</h4>
+      <div [ngClass]="dynamicClasses" class="role-box">
+        Current role: {{ userRole() }}
+        <p>Classes applied based on userRole property.</p>
+      </div>
+      <div class="controls">
+        <button (click)="setRole('admin')">Set Admin</button>
+        <button (click)="setRole('user')">Set User</button>
+        <button (click)="setRole('guest')">Set Guest</button>
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngClass with multiple conditions</h4>
+      <div [ngClass]="{
+        'success': userRole() === 'admin' && isActive(),
+        'warning': userRole() === 'user' && !isActive(),
+        'error': userRole() === 'guest',
+        'large': fontSize() > 18,
+        'small': fontSize() < 14
+      }" class="conditional-box">
+        Complex conditional classes
+      </div>
+    </div>
+
+    <div class="example">
+      <h4>ngClass combined with regular class</h4>
+      <div class="base-box" [ngClass]="{'extra-style': isHighlighted()}">
+        This div has a base class and conditional ngClass.
+      </div>
+    </div>
+  </section>
+
+  <!-- Combined Example -->
+  <section class="directive-section">
+    <h3>Combined Example</h3>
+    <div class="example">
+      <div [ngStyle]="{
+        'background-color': isActive() ? '#d4edda' : '#f8d7da',
+        'color': isActive() ? '#155724' : '#721c24',
+        'padding': '20px',
+        'border-radius': '8px'
+      }" 
+      [ngClass]="{
+        'active-state': isActive(),
+        'inactive-state': !isActive()
+      }">
+        <h4>Combined ngStyle and ngClass</h4>
+        <p>This element uses both ngStyle and ngClass together.</p>
+        <button (click)="toggleActive()">Toggle State</button>
+      </div>
+    </div>
+  </section>
+</div>
+

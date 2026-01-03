@@ -1,0 +1,108 @@
+<div class="binding-container">
+  <h2>Data Binding in Angular</h2>
+
+  <!-- INTERPOLATION -->
+  <section class="binding-section">
+    <h3>1. Interpolation ({{ }})</h3>
+    <p>Interpolation displays component data in the template.</p>
+    
+    <div class="example">
+      <p><strong>Simple property:</strong> {{ title }}</p>
+      <p><strong>User name:</strong> {{ userName }}</p>
+      <p><strong>Current date:</strong> {{ currentDate }}</p>
+      <p><strong>Computed property:</strong> {{ fullName }}</p>
+      <p><strong>Method call:</strong> {{ getGreeting() }}</p>
+      <p><strong>Expression:</strong> 2 + 2 = {{ 2 + 2 }}</p>
+    </div>
+  </section>
+
+  <!-- PROPERTY BINDING -->
+  <section class="binding-section">
+    <h3>2. Property Binding ([property])</h3>
+    <p>Property binding sets element properties from component data.</p>
+    
+    <div class="example">
+      <p><strong>Image source:</strong></p>
+      <img [src]="imageUrl" [alt]="title" class="demo-image">
+      
+      <p><strong>Button disabled state:</strong></p>
+      <button [disabled]="isDisabled">Disabled Button</button>
+      <button (click)="toggleDisabled()">Toggle Disabled State</button>
+      
+      <p><strong>Style binding:</strong></p>
+      <div [style.color]="buttonColor" [style.font-size.px]="18">
+        This text color is bound to buttonColor property
+      </div>
+      
+      <p><strong>Attribute binding:</strong></p>
+      <input [attr.aria-label]="'Search input for ' + userName" 
+             placeholder="Type here..." 
+             class="demo-input">
+    </div>
+  </section>
+
+  <!-- EVENT BINDING -->
+  <section class="binding-section">
+    <h3>3. Event Binding ((event))</h3>
+    <p>Event binding listens to DOM events and calls component methods.</p>
+    
+    <div class="example">
+      <p><strong>Click event:</strong></p>
+      <button (click)="onButtonClick()">Click Me!</button>
+      <p>Click count: {{ clickCount }}</p>
+      
+      <p><strong>Input change event:</strong></p>
+      <input (input)="onInputChange($event)" 
+             placeholder="Type to see event binding" 
+             class="demo-input">
+      
+      <p><strong>Mouse events:</strong></p>
+      <div (mouseenter)="onMouseEnter()" 
+           (mouseleave)="onMouseLeave()"
+           class="hoverable-div">
+        Hover over me!
+      </div>
+      
+      <p class="message-display">{{ message }}</p>
+    </div>
+  </section>
+
+  <!-- TWO-WAY BINDING -->
+  <section class="binding-section">
+    <h3>4. Two-Way Binding ([(ngModel)])</h3>
+    <p>Two-way binding combines property and event binding for form inputs.</p>
+    
+    <div class="example">
+      <p><strong>Text input with two-way binding:</strong></p>
+      <input [(ngModel)]="twoWayValue" 
+             placeholder="Type here for two-way binding" 
+             class="demo-input">
+      <p>Current value: <strong>{{ twoWayValue() }}</strong></p>
+      
+      <p><strong>Email input with two-way binding:</strong></p>
+      <input type="email" 
+             [(ngModel)]="email" 
+             placeholder="Enter email" 
+             class="demo-input">
+      <p>Email value: <strong>{{ email() }}</strong></p>
+      
+      <p class="note">Note: Changes in the input automatically update the component property, and vice versa.</p>
+    </div>
+  </section>
+
+  <!-- COMBINED EXAMPLE -->
+  <section class="binding-section">
+    <h3>5. Combined Example</h3>
+    <div class="example">
+      <input [(ngModel)]="userName" 
+             placeholder="Enter your name" 
+             class="demo-input">
+      <p>Hello, <strong>{{ userName }}</strong>!</p>
+      <button (click)="userName = 'Guest'" 
+              [disabled]="userName === 'Guest'">
+        Reset to Guest
+      </button>
+    </div>
+  </section>
+</div>
+

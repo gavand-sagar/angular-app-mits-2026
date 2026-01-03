@@ -1,0 +1,17 @@
+.component-box {
+  border: 2px solid #ffc107;
+  background-color: #fff3cd;
+}
+
+.service-info {
+  margin: 15px 0;
+  padding: 10px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+.service-info h4 {
+  margin-top: 0;
+  color: #856404;
+}
+

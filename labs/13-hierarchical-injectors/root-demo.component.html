@@ -1,0 +1,8 @@
+<div class="demo-box root-box">
+  <h3>Root-Level Service</h3>
+  <p><strong>Service Instance ID:</strong> {{ sharedService.getInstanceId() }}</p>
+  <p><strong>Service Data:</strong> {{ sharedService.getData() }}</p>
+  <p class="note">This component uses a service provided at root level (providedIn: 'root').</p>
+  <p class="note">All components using this service share the same instance.</p>
+</div>
+

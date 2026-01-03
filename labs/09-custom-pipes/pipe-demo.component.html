@@ -1,0 +1,75 @@
+<div class="pipe-container">
+  <h2>Custom Pipes</h2>
+  <p>Custom pipes allow you to create reusable transformations for your data.</p>
+
+  <section class="pipe-section">
+    <h3>Reverse Pipe Example</h3>
+    <p>The <code>reverse</code> pipe reverses the characters in a string.</p>
+    
+    <div class="example">
+      <h4>Basic Usage</h4>
+      <p><strong>Original:</strong> {{ text() }}</p>
+      <p><strong>Reversed:</strong> {{ text() | reverse }}</p>
+    </div>
+
+    <div class="example">
+      <h4>With Different Strings</h4>
+      <p><strong>Original:</strong> {{ sentence() }}</p>
+      <p><strong>Reversed:</strong> {{ sentence() | reverse }}</p>
+    </div>
+
+    <div class="example">
+      <h4>Chaining with Other Pipes</h4>
+      <p><strong>Original:</strong> {{ text() }}</p>
+      <p><strong>Reversed + Uppercase:</strong> {{ text() | reverse | uppercase }}</p>
+      <p><strong>Uppercase + Reversed:</strong> {{ text() | uppercase | reverse }}</p>
+    </div>
+
+    <div class="example">
+      <h4>In *ngFor</h4>
+      <ul>
+        <li *ngFor="let item of items()">
+          <strong>Original:</strong> {{ item }} | 
+          <strong>Reversed:</strong> {{ item | reverse }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <h4>Interactive Example</h4>
+      <input [(ngModel)]="text" placeholder="Type to see reverse effect" class="demo-input">
+      <p><strong>You typed:</strong> {{ text() }}</p>
+      <p><strong>Reversed:</strong> {{ text() | reverse }}</p>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>How to Create a Custom Pipe</h3>
+    <div class="code-explanation">
+      <h4>Step 1: Use @Pipe Decorator</h4>
+      <pre>@Pipe({
+  name: 'reverse',
+  standalone: true
+})</pre>
+
+      <h4>Step 2: Implement PipeTransform</h4>
+      <pre>export class ReversePipe implements PipeTransform {
+  transform(value: string): string {
+    // Transformation logic
+  }
+}</pre>
+
+      <h4>Step 3: Import in Component</h4>
+      <pre>import { ReversePipe } from './reverse.pipe';
+
+@Component({
+  imports: [ReversePipe],
+  // ...
+})</pre>
+
+      <h4>Step 4: Use in Template</h4>
+      <pre>{{ text | reverse }}</pre>
+    </div>
+  </section>
+</div>
+

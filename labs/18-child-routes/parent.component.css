@@ -1,0 +1,38 @@
+.parent-container {
+  padding: 20px;
+  border: 2px solid #6c757d;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+.child-nav {
+  margin: 20px 0;
+  padding: 10px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+.child-nav a {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 0 10px;
+  text-decoration: none;
+  color: #6c757d;
+  border: 2px solid #6c757d;
+  border-radius: 4px;
+}
+
+.child-nav a.active {
+  background-color: #6c757d;
+  color: white;
+}
+
+.child-outlet {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: white;
+  border: 2px dashed #6c757d;
+  border-radius: 5px;
+  min-height: 150px;
+}
+

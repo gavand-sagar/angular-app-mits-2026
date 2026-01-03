@@ -1,0 +1,45 @@
+<div class="routing-container">
+  <h2>Setting Up Routing in Angular</h2>
+  <p>This demonstrates the basic setup for routing in an Angular application.</p>
+
+  <section class="setup-section">
+    <h3>Basic Setup Steps</h3>
+    <ol>
+      <li>Install RouterModule (already included in Angular)</li>
+      <li>Create a routes configuration</li>
+      <li>Import RouterModule in your app</li>
+      <li>Add &lt;router-outlet&gt; to your template</li>
+    </ol>
+  </section>
+
+  <section class="demo-section">
+    <h3>Navigation</h3>
+    <nav>
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+    
+    <div class="outlet-container">
+      <router-outlet></router-outlet>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>Route Configuration</h3>
+    <pre>import {{ '{' }} Routes {{ '}' }} from '@angular/router';
+
+export const routes: Routes = [
+  {{ '{' }}
+    path: 'home',
+    loadComponent: () => import('./home.component')
+      .then(m => m.HomeComponent)
+  {{ '}' }},
+  {{ '{' }}
+    path: 'about',
+    loadComponent: () => import('./about.component')
+      .then(m => m.AboutComponent)
+  {{ '}' }}
+];</pre>
+  </section>
+</div>
+

@@ -1,0 +1,24 @@
+<div class="comparison-container">
+  <h3>Component WITHOUT Service</h3>
+  <p class="warning">⚠️ Business logic is mixed with component logic</p>
+  
+  <div class="issues">
+    <h4>Problems:</h4>
+    <ul>
+      <li>Business logic is in the component</li>
+      <li>Data management code is mixed with UI code</li>
+      <li>Hard to reuse logic in other components</li>
+      <li>Difficult to test business logic separately</li>
+      <li>Component is responsible for too many things</li>
+    </ul>
+  </div>
+  
+  <div class="example">
+    <button (click)="loadData()">Load Data</button>
+    <button (click)="addItem('New Item')">Add Item</button>
+    <ul>
+      <li *ngFor="let item of getItems()">{{ item }}</li>
+    </ul>
+  </div>
+</div>
+

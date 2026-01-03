@@ -1,0 +1,51 @@
+<div class="routes-container">
+  <h2>RouterModule & Routes Array</h2>
+  <p>This demonstrates how to configure routes using the Routes array.</p>
+
+  <section class="demo-section">
+    <h3>Routes Configuration</h3>
+    <div class="example">
+      <h4>Routes Array Structure</h4>
+      <pre>export const routes: Routes = [
+  {{ '{' }}
+    path: 'dashboard',
+    loadComponent: () => import('./dashboard.component')
+      .then(m => m.DashboardComponent)
+  {{ '}' }},
+  {{ '{' }}
+    path: 'user/:id',
+    loadComponent: () => import('./user-detail.component')
+      .then(m => m.UserDetailComponent)
+  {{ '}' }}
+];</pre>
+    </div>
+
+    <div class="example">
+      <h4>Route Types</h4>
+      <ul>
+        <li><strong>Basic Route:</strong> Maps path to component</li>
+        <li><strong>Redirect Route:</strong> Redirects to another route</li>
+        <li><strong>Parameter Route:</strong> Contains route parameters (:id)</li>
+        <li><strong>Wildcard Route:</strong> Catches all unmatched routes (**)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>Route Properties</h3>
+    <div class="code-explanation">
+      <h4>Common Route Properties</h4>
+      <ul>
+        <li><strong>path:</strong> URL path pattern</li>
+        <li><strong>loadComponent:</strong> Lazy-loaded component</li>
+        <li><strong>component:</strong> Eager-loaded component</li>
+        <li><strong>redirectTo:</strong> Redirect target</li>
+        <li><strong>pathMatch:</strong> 'full' or 'prefix'</li>
+        <li><strong>children:</strong> Child routes</li>
+        <li><strong>data:</strong> Static data for route</li>
+        <li><strong>canActivate:</strong> Route guards</li>
+      </ul>
+    </div>
+  </section>
+</div>
+

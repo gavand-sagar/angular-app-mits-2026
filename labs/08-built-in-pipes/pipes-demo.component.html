@@ -1,0 +1,139 @@
+<div class="pipes-container">
+  <h2>Built-in Pipes</h2>
+  <p>Pipes transform data for display in templates. They don't change the original value.</p>
+
+  <!-- Date Pipe -->
+  <section class="pipe-section">
+    <h3>Date Pipe</h3>
+    <p>Formats dates according to locale rules.</p>
+    
+    <div class="example">
+      <h4>Basic Date Formatting</h4>
+      <p><strong>Current Date:</strong> {{ currentDate() | date }}</p>
+      <p><strong>Short:</strong> {{ currentDate() | date:'short' }}</p>
+      <p><strong>Medium:</strong> {{ currentDate() | date:'medium' }}</p>
+      <p><strong>Long:</strong> {{ currentDate() | date:'long' }}</p>
+      <p><strong>Full:</strong> {{ currentDate() | date:'full' }}</p>
+    </div>
+
+    <div class="example">
+      <h4>Custom Date Formats</h4>
+      <p><strong>Short Date:</strong> {{ currentDate() | date:'shortDate' }}</p>
+      <p><strong>Medium Date:</strong> {{ currentDate() | date:'mediumDate' }}</p>
+      <p><strong>Long Date:</strong> {{ currentDate() | date:'longDate' }}</p>
+      <p><strong>Time Only:</strong> {{ currentDate() | date:'shortTime' }}</p>
+      <p><strong>Custom Format:</strong> {{ currentDate() | date:'yyyy-MM-dd' }}</p>
+      <p><strong>Custom Format:</strong> {{ currentDate() | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p><strong>Custom Format:</strong> {{ currentDate() | date:'EEEE, MMMM d, y' }}</p>
+    </div>
+
+    <div class="example">
+      <h4>Different Dates</h4>
+      <p><strong>Past Date:</strong> {{ pastDate() | date:'full' }}</p>
+      <p><strong>Future Date:</strong> {{ futureDate() | date:'full' }}</p>
+    </div>
+  </section>
+
+  <!-- Currency Pipe -->
+  <section class="pipe-section">
+    <h3>Currency Pipe</h3>
+    <p>Formats numbers as currency.</p>
+    
+    <div class="example">
+      <h4>Basic Currency Formatting</h4>
+      <p><strong>Default (USD):</strong> {{ price() | currency }}</p>
+      <p><strong>USD Symbol:</strong> {{ price() | currency:'USD' }}</p>
+      <p><strong>EUR Symbol:</strong> {{ price() | currency:'EUR' }}</p>
+      <p><strong>GBP Symbol:</strong> {{ price() | currency:'GBP' }}</p>
+      <p><strong>JPY Symbol:</strong> {{ price() | currency:'JPY' }}</p>
+    </div>
+
+    <div class="example">
+      <h4>Currency with Display Options</h4>
+      <p><strong>Code:</strong> {{ price() | currency:'USD':'code' }}</p>
+      <p><strong>Symbol (default):</strong> {{ price() | currency:'USD':'symbol' }}</p>
+      <p><strong>Symbol Narrow:</strong> {{ price() | currency:'USD':'symbol-narrow' }}</p>
+      <p><strong>With Digits:</strong> {{ price() | currency:'USD':'symbol':'1.2-2' }}</p>
+    </div>
+
+    <div class="example">
+      <h4>Price List</h4>
+      <ul>
+        <li>Item Price: {{ price() | currency:'USD' }}</li>
+        <li>Discount: {{ discount() | currency:'USD' }}</li>
+        <li>Total: {{ total() | currency:'USD' }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- JSON Pipe -->
+  <section class="pipe-section">
+    <h3>JSON Pipe</h3>
+    <p>Converts a value into its JSON representation. Useful for debugging.</p>
+    
+    <div class="example">
+      <h4>Object to JSON</h4>
+      <pre>{{ user() | json }}</pre>
+    </div>
+
+    <div class="example">
+      <h4>Array to JSON</h4>
+      <pre>{{ simpleArray() | json }}</pre>
+    </div>
+
+    <div class="example">
+      <h4>Formatted JSON (with indentation)</h4>
+      <pre class="json-display">{{ user() | json }}</pre>
+    </div>
+  </section>
+
+  <!-- String Pipes -->
+  <section class="pipe-section">
+    <h3>String Pipes</h3>
+    
+    <div class="example">
+      <h4>UpperCase & LowerCase</h4>
+      <p><strong>Original:</strong> {{ title() }}</p>
+      <p><strong>Uppercase:</strong> {{ title() | uppercase }}</p>
+      <p><strong>Lowercase:</strong> {{ title() | lowercase }}</p>
+      <p><strong>Original:</strong> {{ description() }}</p>
+      <p><strong>Uppercase:</strong> {{ description() | uppercase }}</p>
+      <p><strong>Lowercase:</strong> {{ description() | lowercase }}</p>
+    </div>
+  </section>
+
+  <!-- Number Pipes -->
+  <section class="pipe-section">
+    <h3>Number Pipes</h3>
+    
+    <div class="example">
+      <h4>Decimal Pipe</h4>
+      <p><strong>Original:</strong> {{ decimalValue() }}</p>
+      <p><strong>Default:</strong> {{ decimalValue() | number }}</p>
+      <p><strong>2 decimals:</strong> {{ decimalValue() | number:'1.2-2' }}</p>
+      <p><strong>4 decimals:</strong> {{ decimalValue() | number:'1.4-4' }}</p>
+      <p><strong>Min 2, Max 4:</strong> {{ decimalValue() | number:'1.2-4' }}</p>
+    </div>
+
+    <div class="example">
+      <h4>Percent Pipe</h4>
+      <p><strong>Original:</strong> {{ percentageValue() }}</p>
+      <p><strong>Percent:</strong> {{ percentageValue() | percent }}</p>
+      <p><strong>2 decimals:</strong> {{ percentageValue() | percent:'1.2-2' }}</p>
+    </div>
+  </section>
+
+  <!-- Chaining Pipes -->
+  <section class="pipe-section">
+    <h3>Chaining Pipes</h3>
+    <p>You can chain multiple pipes together. They execute left to right.</p>
+    
+    <div class="example">
+      <h4>Chained Examples</h4>
+      <p><strong>Date + Uppercase:</strong> {{ currentDate() | date:'full' | uppercase }}</p>
+      <p><strong>Currency + Lowercase:</strong> {{ price() | currency:'USD' | lowercase }}</p>
+      <p><strong>JSON + Uppercase:</strong> {{ title() | json | uppercase }}</p>
+    </div>
+  </section>
+</div>
+

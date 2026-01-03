@@ -1,0 +1,178 @@
+<div class="structural-container">
+  <h2>Structural Directives</h2>
+  <p>Structural directives change the DOM structure by adding or removing elements.</p>
+
+  <!-- *ngIf Examples -->
+  <section class="directive-section">
+    <h3>*ngIf Directive</h3>
+    <p>The *ngIf directive conditionally includes or excludes elements from the DOM.</p>
+    
+    <div class="example">
+      <h4>Basic *ngIf</h4>
+      <button (click)="toggleLogin()">Toggle Login Status</button>
+      <p *ngIf="isLoggedIn()" class="success-message">
+        ✓ User is logged in
+      </p>
+      <p *ngIf="!isLoggedIn()" class="error-message">
+        ✗ User is not logged in
+      </p>
+    </div>
+
+    <div class="example">
+      <h4>*ngIf with else</h4>
+      <button (click)="togglePermission()">Toggle Permission</button>
+      <div *ngIf="hasPermission(); else noPermission">
+        <p class="success-message">You have permission to access this content.</p>
+      </div>
+      <ng-template #noPermission>
+        <p class="error-message">You do not have permission to access this content.</p>
+      </ng-template>
+    </div>
+
+    <div class="example">
+      <h4>*ngIf with then/else</h4>
+      <button (click)="toggleDetails()">Toggle Details</button>
+      <div *ngIf="showDetails(); then showTemplate; else hideTemplate"></div>
+      <ng-template #showTemplate>
+        <div class="details-box">
+          <h5>Details Section</h5>
+          <p>This content is shown when showDetails is true.</p>
+          <ul>
+            <li>Detail 1</li>
+            <li>Detail 2</li>
+            <li>Detail 3</li>
+          </ul>
+        </div>
+      </ng-template>
+      <ng-template #hideTemplate>
+        <p class="info-message">Details are hidden. Click the button to show them.</p>
+      </ng-template>
+    </div>
+
+    <div class="example">
+      <h4>*ngIf with complex conditions</h4>
+      <p>Current role: <strong>{{ userRole() }}</strong></p>
+      <div *ngIf="userRole() === 'admin'">
+        <p class="admin-message">Admin Panel Access</p>
+      </div>
+      <div *ngIf="userRole() === 'user'">
+        <p class="user-message">User Dashboard</p>
+      </div>
+      <div *ngIf="userRole() !== 'admin' && userRole() !== 'user'">
+        <p class="info-message">Guest Access</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- *ngFor Examples -->
+  <section class="directive-section">
+    <h3>*ngFor Directive</h3>
+    <p>The *ngFor directive repeats a template for each item in a collection.</p>
+    
+    <div class="example">
+      <h4>Basic *ngFor</h4>
+      <ul>
+        <li *ngFor="let item of items()">
+          {{ item.name }} - ${{ item.price }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <h4>*ngFor with index</h4>
+      <ol>
+        <li *ngFor="let item of items(); let i = index">
+          [{{ i }}] {{ item.name }} - ${{ item.price }}
+        </li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <h4>*ngFor with trackBy</h4>
+      <p>Using trackBy improves performance when list items change.</p>
+      <div class="items-list">
+        <div *ngFor="let item of items(); trackBy: trackByItemId" class="item-card">
+          <span>{{ item.name }}</span>
+          <span>${{ item.price }}</span>
+          <button (click)="removeItem(item.id)">Remove</button>
+        </div>
+      </div>
+      <button (click)="addItem()">Add Item</button>
+    </div>
+
+    <div class="example">
+      <h4>*ngFor with first, last, even, odd</h4>
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users(); 
+                      let i = index; 
+                      let first = first; 
+                      let last = last; 
+                      let even = even; 
+                      let odd = odd"
+              [class.first-row]="first"
+              [class.last-row]="last"
+              [class.even-row]="even"
+              [class.odd-row]="odd">
+            <td>{{ i + 1 }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span [class.active]="user.active" [class.inactive]="!user.active">
+                {{ user.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example">
+      <h4>*ngFor with empty list</h4>
+      <p *ngIf="emptyList.length === 0" class="info-message">
+        The list is empty.
+      </p>
+      <ul>
+        <li *ngFor="let item of emptyList">{{ item }}</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <h4>*ngFor with nested *ngIf</h4>
+      <ul>
+        <li *ngFor="let user of users()">
+          {{ user.name }}
+          <span *ngIf="user.active" class="active-badge">Active</span>
+          <span *ngIf="!user.active" class="inactive-badge">Inactive</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Combined Example -->
+  <section class="directive-section">
+    <h3>Combined Example</h3>
+    <div class="example">
+      <div *ngIf="items().length > 0">
+        <h4>Shopping Cart ({{ items().length }} items)</h4>
+        <div *ngFor="let item of items(); let i = index" class="cart-item">
+          <span>{{ i + 1 }}. {{ item.name }}</span>
+          <span>${{ item.price.toFixed(2) }}</span>
+        </div>
+        <p class="total">Total: ${{ items().reduce((sum, item) => sum + item.price, 0).toFixed(2) }}</p>
+      </div>
+      <div *ngIf="items().length === 0">
+        <p class="info-message">Your cart is empty.</p>
+      </div>
+    </div>
+  </section>
+</div>
+

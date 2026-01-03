@@ -1,0 +1,53 @@
+<div class="navigation-container">
+  <h2>RouterOutlet & RouterLink</h2>
+  <p>This demonstrates navigation using RouterLink and RouterOutlet.</p>
+
+  <section class="demo-section">
+    <h3>Navigation Methods</h3>
+    
+    <div class="example">
+      <h4>1. RouterLink Directive (Template Navigation)</h4>
+      <nav>
+        <a routerLink="/page1" routerLinkActive="active">Page 1</a>
+        <a routerLink="/page2" routerLinkActive="active">Page 2</a>
+      </nav>
+      <p class="note">RouterLink is used in templates for navigation links.</p>
+    </div>
+
+    <div class="example">
+      <h4>2. Programmatic Navigation (Router Service)</h4>
+      <button (click)="navigateProgrammatically()">Navigate to Page 2</button>
+      <p class="note">Router service is used in components for programmatic navigation.</p>
+    </div>
+
+    <div class="example">
+      <h4>3. RouterOutlet</h4>
+      <div class="outlet-container">
+        <p class="outlet-label">Content below is rendered by &lt;router-outlet&gt;:</p>
+        <router-outlet></router-outlet>
+      </div>
+      <p class="note">RouterOutlet is where routed components are displayed.</p>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>How It Works</h3>
+    <div class="code-explanation">
+      <h4>RouterLink</h4>
+      <pre>&lt;a routerLink="/page1"&gt;Page 1&lt;/a&gt;
+&lt;a [routerLink]="['/page2']"&gt;Page 2&lt;/a&gt;
+&lt;a routerLink="/page1" routerLinkActive="active"&gt;Page 1&lt;/a&gt;</pre>
+
+      <h4>Router Service</h4>
+      <pre>constructor(private router: Router) {}
+
+navigate() {
+  this.router.navigate(['/page2']);
+}</pre>
+
+      <h4>RouterOutlet</h4>
+      <pre>&lt;router-outlet&gt;&lt;/router-outlet&gt;</pre>
+    </div>
+  </section>
+</div>
+

@@ -1,0 +1,18 @@
+.external-template-demo {
+  padding: 20px;
+  background-color: #e1f5fe;
+  border: 2px solid #0288d1;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.external-template-demo h3 {
+  color: #0277bd;
+  margin-top: 0;
+}
+
+.external-template-demo p {
+  color: #01579b;
+  line-height: 1.6;
+}
+

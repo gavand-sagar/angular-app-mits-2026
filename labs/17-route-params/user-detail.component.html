@@ -1,0 +1,53 @@
+<div class="params-container">
+  <h2>Route Parameters & Query Params</h2>
+
+  <section class="demo-section">
+    <h3>Route Parameters</h3>
+    <div class="example">
+      <h4>Current Route Parameter</h4>
+      <p><strong>User ID from route:</strong> {{ userId || 'Not set' }}</p>
+      <p class="note">Route: /user/:id</p>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h3>Query Parameters</h3>
+    <div class="example">
+      <h4>Current Query Parameters</h4>
+      <pre>{{ queryParams | json }}</pre>
+      <p class="note">Query params: ?tab=profile&view=details</p>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h3>Navigation Examples</h3>
+    <div class="example">
+      <button (click)="navigateWithParams()">Navigate with Params</button>
+      <button (click)="updateQueryParams()">Update Query Params</button>
+    </div>
+  </section>
+
+  <section class="code-section">
+    <h3>How to Access Parameters</h3>
+    <div class="code-explanation">
+      <h4>Route Parameters</h4>
+      <pre>// Snapshot (one-time)
+this.userId = this.route.snapshot.paramMap.get('id');
+
+// Observable (reactive)
+this.route.paramMap.subscribe(params => {
+  this.userId = params.get('id');
+});</pre>
+
+      <h4>Query Parameters</h4>
+      <pre>// Snapshot
+this.queryParams = this.route.snapshot.queryParams;
+
+// Observable
+this.route.queryParams.subscribe(params => {
+  this.queryParams = params;
+});</pre>
+    </div>
+  </section>
+</div>
+
