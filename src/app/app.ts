@@ -7,10 +7,10 @@ import { RxjsDemo2 } from "./rxjs-demo-2/rxjs-demo-2";
 import { Signals } from "./signals/signals";
 import { OnPushDemo } from './on-push-demo/on-push-demo';
 import { OutsideZone } from "./outside-zone/outside-zone";
-// import { Users } from './users';
+import { NgForOf } from '@angular/common';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLinkWithHref, ReactiveForm, RxjsDemo, RxjsDemo2, Signals, OnPushDemo, OutsideZone],
+  imports: [RouterOutlet, RouterLinkWithHref, ReactiveForm, RxjsDemo, RxjsDemo2, Signals, OnPushDemo, OutsideZone, NgForOf],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -27,7 +27,26 @@ export class App {
   //   this.service.updateCount(this.service.getCount() + 1)
   // }
 
-  handleOnTextChange(value:string){
+
+  items = [
+    {
+      id: 1, name: "Govind"
+    },
+    {
+      id: 2, name: "Sagar",
+    }
+  ]
+
+  update() {
+    this.items = this.items.map(x => ({ ...x }))
+    this.items[1].id= 3
+  }
+
+  trackById(index: number, user: any) {
+    return user.id
+  }
+
+  handleOnTextChange(value: string) {
     console.log(value)
   }
 }
