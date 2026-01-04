@@ -1,5 +1,7 @@
 import { InjectionToken } from "@angular/core";
 
+
+// use pure pipes instead of common utility funnctions like this.
 export function getFormatterString(value: string): string {
     const words = value.split(' ')
     const output = [];

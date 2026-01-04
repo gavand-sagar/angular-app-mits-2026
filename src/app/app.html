@@ -17,9 +17,16 @@
 <!-- <app-signals (onTextChange)="handleOnTextChange($event)"/> -->
 
 <!-- <app-outside-zone/> -->
-
+<!-- 
 <button (click)="update()">Update</button>
 
 <div *ngFor="let user of items;trackBy:trackById">{{user.name}}</div>
 <hr/>
-<div *ngFor="let user of items">{{user.name}}</div>
+<div *ngFor="let user of items">{{user.name}}</div> -->
+
+<button (click)="changeName()">Change name</button>
+<button (click)="changeCount()">Change count</button>
+
+{{count}}
+<hr/>
+{{full_name | formattedName:count}}

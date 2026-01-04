@@ -8,9 +8,15 @@ import { Signals } from "./signals/signals";
 import { OnPushDemo } from './on-push-demo/on-push-demo';
 import { OutsideZone } from "./outside-zone/outside-zone";
 import { NgForOf } from '@angular/common';
+import { FormattedNamePipe } from './formatted-name-pipe';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLinkWithHref, ReactiveForm, RxjsDemo, RxjsDemo2, Signals, OnPushDemo, OutsideZone, NgForOf],
+  imports: [RouterOutlet,
+    RouterLinkWithHref, ReactiveForm,
+    RxjsDemo, RxjsDemo2, Signals, OnPushDemo,
+    OutsideZone, NgForOf,
+    FormattedNamePipe
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -28,27 +34,44 @@ export class App {
   // }
 
 
-  items = [
-    {
-      id: 1, name: "Govind"
-    },
-    {
-      id: 2, name: "Sagar",
+  count: number = 0
+
+  full_name: string = "sagar"
+
+  changeName() {
+    if(this.full_name == "sagar"){
+      this.full_name = "Govind"
+    }else{
+      this.full_name = "sagar"
     }
-  ]
-
-  update() {
-    this.items = this.items.map(x => ({ ...x }))
-    this.items[1].id= 3
   }
 
-  trackById(index: number, user: any) {
-    return user.id
+  changeCount() {
+    this.count++;
   }
 
-  handleOnTextChange(value: string) {
-    console.log(value)
-  }
+
+  // items = [
+  //   {
+  //     id: 1, name: "Govind"
+  //   },
+  //   {
+  //     id: 2, name: "Sagar",
+  //   }
+  // ]
+
+  // update() {
+  //   this.items = this.items.map(x => ({ ...x }))
+  //   this.items[1].id = 3
+  // }
+
+  // trackById(index: number, user: any) {
+  //   return user.id
+  // }
+
+  // handleOnTextChange(value: string) {
+  //   console.log(value)
+  // }
 }
 
 
