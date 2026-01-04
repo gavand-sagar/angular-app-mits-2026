@@ -28,9 +28,21 @@ import { FormsModule } from '@angular/forms';
 export class SimpleFormComponent {
   name = '';
   email = '';
+  country = '';
+  newsletter = false;
+  gender = '';
+  birthdate = '';
 
   onSubmit() {
-    console.log('Form submitted:', { name: this.name, email: this.email });
+    const formData = {
+      name: this.name,
+      email: this.email,
+      country: this.country,
+      newsletter: this.newsletter,
+      gender: this.gender,
+      birthdate: this.birthdate
+    };
+    console.log('Form submitted:', formData);
   }
 }
 ```
@@ -72,6 +84,109 @@ export class SimpleFormComponent {
 4. **`name` attribute**: Required for `ngModel` to work
    - Each form control must have a unique `name` attribute
    - Angular uses this to track form controls
+   - **Exception**: Radio buttons in the same group must share the same `name` attribute
+
+## Form Control Types
+
+### Text Input
+```html
+<input
+  type="text"
+  name="name"
+  [(ngModel)]="name"
+  required
+  placeholder="Enter your name"
+/>
+```
+
+### Email Input
+```html
+<input
+  type="email"
+  name="email"
+  [(ngModel)]="email"
+  required
+  placeholder="Enter your email"
+/>
+```
+
+### Select Dropdown
+```html
+<select name="country" [(ngModel)]="country" required>
+  <option value="">Select a country</option>
+  <option value="USA">USA</option>
+  <option value="Canada">Canada</option>
+  <option value="UK">UK</option>
+  <!-- more options -->
+</select>
+```
+
+**Key Points:**
+- Use `<select>` element with `[(ngModel)]` binding
+- Each `<option>` should have a `value` attribute
+- Include an empty option as placeholder (optional but recommended)
+- Works with `required` validation like other inputs
+
+### Checkbox
+```html
+<input
+  type="checkbox"
+  name="newsletter"
+  [(ngModel)]="newsletter"
+  id="newsletter"
+/>
+<label for="newsletter">Subscribe to newsletter</label>
+```
+
+**Key Points:**
+- Bind to a `boolean` property in the component
+- `true` when checked, `false` when unchecked
+- Use `id` and `for` attributes to associate label with checkbox
+- Checkboxes are typically optional (no `required` attribute)
+
+### Radio Buttons
+```html
+<input
+  type="radio"
+  name="gender"
+  [(ngModel)]="gender"
+  value="Male"
+  id="male"
+/>
+<label for="male">Male</label>
+
+<input
+  type="radio"
+  name="gender"
+  [(ngModel)]="gender"
+  value="Female"
+  id="female"
+/>
+<label for="female">Female</label>
+```
+
+**Key Points:**
+- All radio buttons in a group must have the **same `name` attribute**
+- Each radio button has a unique `value` attribute
+- Bind to a `string` property in the component
+- The bound property will contain the `value` of the selected radio button
+- Use `id` and `for` attributes to associate labels with radio buttons
+
+### Date Input
+```html
+<input
+  type="date"
+  name="birthdate"
+  [(ngModel)]="birthdate"
+  required
+/>
+```
+
+**Key Points:**
+- Use `type="date"` for date selection
+- Binds to a `string` property (format: `YYYY-MM-DD`)
+- Browser provides native date picker UI
+- Works with `required` validation
 
 ## How It Works
 
@@ -126,6 +241,10 @@ import { SimpleFormComponent } from './labs/19-template-driven-forms/simple-form
 - **`(ngSubmit)`** handles form submission and only fires for valid forms
 - **Template reference variables** (`#formRef`) give access to form state
 - **HTML5 validation** works automatically with template-driven forms
+- **Select dropdowns** use `<select>` with `[(ngModel)]` and `<option>` elements
+- **Checkboxes** bind to boolean properties and use `type="checkbox"`
+- **Radio buttons** must share the same `name` attribute to work as a group
+- **Date inputs** use `type="date"` and bind to string properties (YYYY-MM-DD format)
 - Template-driven forms are simpler but less flexible than reactive forms
 
 ## When to Use Template-Driven Forms

@@ -21,7 +21,7 @@ label {
   font-weight: bold;
 }
 
-input {
+input, select {
   width: 100%;
   padding: 8px 12px;
   border: 1px solid #ddd;
@@ -30,10 +30,57 @@ input {
   box-sizing: border-box;
 }
 
-input:focus {
+input:focus, select:focus {
   outline: none;
   border-color: #4CAF50;
   box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+select {
+  background-color: white;
+  cursor: pointer;
+}
+
+input[type="date"] {
+  cursor: pointer;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input[type="radio"] {
+  width: auto;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.radio-label {
+  display: inline;
+  font-weight: normal;
+  margin: 0;
+  cursor: pointer;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  display: inline;
+  font-weight: normal;
+  margin: 0;
+  cursor: pointer;
 }
 
 button {

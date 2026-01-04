@@ -12,10 +12,22 @@ import { FormsModule } from '@angular/forms';
 export class SimpleFormComponent {
   name = '';
   email = '';
+  country = '';
+  newsletter = false;
+  gender = '';
+  birthdate = '';
 
   onSubmit() {
-    console.log('Form submitted:', { name: this.name, email: this.email });
-    alert(`Form submitted!\nName: ${this.name}\nEmail: ${this.email}`);
+    const formData = {
+      name: this.name,
+      email: this.email,
+      country: this.country,
+      newsletter: this.newsletter,
+      gender: this.gender,
+      birthdate: this.birthdate
+    };
+    console.log('Form submitted:', formData);
+    alert(`Form submitted!\nName: ${this.name}\nEmail: ${this.email}\nCountry: ${this.country}\nNewsletter: ${this.newsletter ? 'Yes' : 'No'}\nGender: ${this.gender}\nBirthdate: ${this.birthdate}`);
   }
 }
 
