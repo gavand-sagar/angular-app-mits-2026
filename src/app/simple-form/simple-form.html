@@ -1,0 +1,8 @@
+<p>simple-form works!</p>
+<input type="range" [(ngModel)]="txtName" />
+<div *ngIf="!txtName">This field is reuquired.</div>
+<hr/>
+txtName : {{txtName}}
+
+
+<button (click)="quickChange()">quick change</button>
