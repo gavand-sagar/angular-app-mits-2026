@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Angular Signals Demo</h2>
+
+  <section class="demo-section">
+    <h3>Basic Signal: Count</h3>
+    <p class="signal-value">Count: {{ count() }}</p>
+    <div class="button-group">
+      <button (click)="increment()">Increment (+1)</button>
+      <button (click)="decrement()">Decrement (-1)</button>
+      <button (click)="incrementBy(5)">Add 5</button>
+      <button (click)="reset()">Reset</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h3>Computed Signal: Double Count</h3>
+    <p class="signal-value">Double Count: {{ doubleCount() }}</p>
+    <p class="note">This automatically updates when count changes</p>
+  </section>
+
+  <section class="demo-section">
+    <h3>Multiple Signals: Name</h3>
+    <p class="signal-value">First Name: {{ firstName() }}</p>
+    <p class="signal-value">Last Name: {{ lastName() }}</p>
+    <div class="button-group">
+      <button (click)="updateName('Jane', 'Smith')">Change to Jane Smith</button>
+      <button (click)="updateName('Bob', 'Johnson')">Change to Bob Johnson</button>
+      <button (click)="updateName('John', 'Doe')">Reset Name</button>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <h3>Computed Signal: Full Name</h3>
+    <p class="signal-value highlight">Full Name: {{ fullName() }}</p>
+    <p class="note">This is computed from firstName and lastName signals</p>
+  </section>
+</div>
+

@@ -1,0 +1,51 @@
+<div class="container">
+  <h2>Reactive Form Example</h2>
+  
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input
+        type="text"
+        id="name"
+        formControlName="name"
+        placeholder="Enter your name"
+      />
+      <div class="error-message" *ngIf="nameControl?.invalid && nameControl?.touched">
+        <span *ngIf="nameControl?.errors?.['required']">Name is required</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="Enter your email"
+      />
+      <div class="error-message" *ngIf="emailControl?.invalid && emailControl?.touched">
+        <span *ngIf="emailControl?.errors?.['required']">Email is required</span>
+        <span *ngIf="emailControl?.errors?.['email'] && !emailControl?.errors?.['required']">
+          Please enter a valid email address
+        </span>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="!form.valid">Submit</button>
+  </form>
+
+  <div class="form-data" *ngIf="form.value.name || form.value.email">
+    <h3>Current Form Values:</h3>
+    <p><strong>Name:</strong> {{ form.value.name || '(empty)' }}</p>
+    <p><strong>Email:</strong> {{ form.value.email || '(empty)' }}</p>
+  </div>
+
+  <div class="form-state" *ngIf="form.touched">
+    <h3>Form State:</h3>
+    <p><strong>Valid:</strong> {{ form.valid }}</p>
+    <p><strong>Invalid:</strong> {{ form.invalid }}</p>
+    <p><strong>Touched:</strong> {{ form.touched }}</p>
+    <p><strong>Dirty:</strong> {{ form.dirty }}</p>
+  </div>
+</div>
+
