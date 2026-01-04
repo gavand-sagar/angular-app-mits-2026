@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './dashboard/dashboard';
-import { Home } from './home/home';
-import { About } from './about/about';
 import { ProductDetails } from './product-details/product-details';
 
 export const routes: Routes = [
@@ -11,11 +9,12 @@ export const routes: Routes = [
     },
     {
         path: 'home',
-        component: Home
+        loadChildren: ()=> import('./home/home').then(x=>x.Home)
     },
     {
         path: 'about',
-        component: About
+        loadChildren: ()=> import('./about/about').then(x=>x.About)
+        // component: About
     },
     {
         path: 'product-details/:id',
